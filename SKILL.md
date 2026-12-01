@@ -35,13 +35,26 @@ Read the config. Confirm the target repository exists and is reachable, and that
 
 ### 2. Read new posts
 
-For each channel, fetch messages newer than the state's watermark, oldest first:
+How posts are read depends on the channel kind. Check each channel's type once (`GET /channels/{channel_id}`) and remember it with the config.
+
+**Text channels** (type 0): fetch messages newer than the state's watermark, oldest first:
 
 ```text
 GET /channels/{channel_id}/messages?after={watermark}&limit=100
 ```
 
-Repeat with the newest fetched ID as the new `after` until a short page comes back. Process messages in the order they were posted. Keep each message's ID and channel for the reply step; keep the author's identity only in working memory for this run, never in any saved output.
+Repeat with the newest fetched ID as the new `after` until a short page comes back.
+
+**Forum channels** (type 15) — the usual shape for request channels: every post is a thread. List the server's active threads and keep the ones whose parent is this channel, and also list the channel's archived threads, because a quiet post may already be archived:
+
+```text
+GET /guilds/{guild_id}/threads/active
+GET /channels/{channel_id}/threads/archived/public
+```
+
+A thread newer than the watermark is a new post. Its opening message is the post itself: fetch it with `GET /channels/{thread_id}/messages` (the opening message's ID equals the thread ID). The thread's title is part of the post — read title and body together. Replies inside the thread are follow-ups to that post, not new posts.
+
+Process posts in the order they were posted. Keep each post's ID and channel for the reply step; keep the author's identity only in working memory for this run, never in any saved output.
 
 ### 3. Sort
 
@@ -77,7 +90,7 @@ Present the whole batch to the maintainer at once: for each draft, its title, it
 
 ### 7. File and reply
 
-For each approved draft, create the Issue in the target repository with the config's labels, assignees and type. Then reply to the original post in Discord with the config's filed-reply message (a default is in the template), including the Issue link. One reply per original post; if several posts were grouped into one Issue, reply to the first post of the group.
+For each approved draft, create the Issue in the target repository with the config's labels, assignees and type. Then reply to the original post in Discord with the config's filed-reply message (a default is in the template), including the Issue link. One reply per original post; if several posts were grouped into one Issue, reply to the first post of the group. In a forum channel, the reply is a message inside the post's thread.
 
 If filing or replying fails partway, record exactly which step failed for which topic, and report it. Never re-file an Issue whose creation may have succeeded — check the repository first.
 

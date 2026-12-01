@@ -19,7 +19,7 @@ After the invite, check the bot's role in your server: it should be able to see 
 
 ## 2. Prepare the channels
 
-1. Decide which channels carry feedback worth filing — typically one requests channel per language. AGLASIS reads only the channels named in the config.
+1. Decide which channels carry feedback worth filing — typically one requests channel per language. AGLASIS reads only the channels named in the config. Both text channels and forum channels work; request channels are usually forums, where each post is a thread, and AGLASIS reads them that way.
 2. Add a line to each channel's topic telling posters what happens to their words, for example: "Opinions posted here may be summarised and published as GitHub Issues (without your name)." Posters deserve to know before their words travel.
 3. Turn on Developer Mode in your Discord client (Settings → Advanced) and copy the server ID and the channel IDs (right-click → Copy ID). You will put them in the config.
 
