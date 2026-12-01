@@ -9,6 +9,15 @@ AGLASIS carries opinions posted in a Discord server to the place where they can 
 
 Everything that differs between projects lives in one config file: the server and channels to read, the target repository, and the filing rules. This skill is the reusable procedure. The config format, a commented template and a worked sample ship next to this file (`config.template.yaml`, `config.sample-astarot.yaml`).
 
+## Prerequisites
+
+Before the first run, all of this is in place (SETUP.md walks through each step):
+
+- **A Discord bot in the server.** A Discord application whose bot has been invited to the target server. Its role needs only three permissions — View Channel, Read Message History, Send Messages — and it must actually be able to view every channel the config names: a channel-level permission override can hide a channel from the bot even when the role itself looks right, so check each named channel. No privileged gateway intents are needed; all reading goes through the REST API, never a gateway connection.
+- **Channels prepared.** Each named channel's topic tells posters that opinions posted there may be summarised and published as GitHub Issues without their name. The channel may be a text channel or a forum channel; both are read (see step 2).
+- **GitHub access.** Credentials that can search and create Issues in the target repository, and the config's origin label already created in that repository.
+- **An agent environment** that can call the Discord and GitHub APIs, keeps the bot token and the GitHub credential in secure storage (never in the config, the state file or a repository), holds the config and state files between runs, and can run this skill on a schedule.
+
 ## Safety rules
 
 These rules are part of the procedure. Do not skip or soften them.
