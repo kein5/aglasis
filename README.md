@@ -8,9 +8,18 @@ Everything specific to one project lives in a configuration file: the server and
 
 The first configuration is the official ASTAROT Discord server, feeding [kein5/astarot](https://github.com/kein5/astarot). The name comes from Aglasis, a subordinate of Astaroth associated with carrying things to distant places. AGLASIS is an external companion tool, not a part of ASTAROT itself, in the same way as SERGULATH.
 
+## Using AGLASIS
+
+This repository holds everything an agent needs to run AGLASIS for your own server and repository:
+
+- [SKILL.md](SKILL.md) — the procedure the agent follows: reading, sorting, cleaning, drafting, filing after approval, and replying.
+- [SETUP.md](SETUP.md) — the setup guide: creating the Discord bot with read-and-reply-only permissions, preparing channels and GitHub access, writing your config, and doing a trial read before the first real run.
+- [config.template.yaml](config.template.yaml) — the configuration format, commented. Copy it and fill in your own server, channels, repository and filing rules.
+- [config.sample-astarot.yaml](config.sample-astarot.yaml) — the first real configuration (the ASTAROT server), shipped as the worked example.
+
 ## Status
 
-Design decided on 2026-11-24, and revised the same day to a general-purpose skill with per-project configuration. The first instance waits for the ASTAROT Discord server to open (planned together with the ASTAROT 0.7.0 stable release). No code yet.
+Design decided on 2026-11-24, and revised the same day to a general-purpose skill with per-project configuration. The skill, the configuration format and the setup guide are complete. The first instance (the ASTAROT server) is preparing its trial read.
 
 Decided points:
 
@@ -38,9 +47,18 @@ AGLASIS は、Discord サーバーに書かれた利用者の意見を、GitHub 
 
 最初の設定は ASTAROT 公式 Discord サーバーで、行き先は kein5/astarot です。名前はアスタロト配下の悪魔アグラシスから取りました。遠方への移動と転送の担当です。AGLASIS は ASTAROT 本体の部品ではなく、SERGULATH と同じ形の外部リポジトリです。
 
+### 使い方
+
+このリポジトリには、自分のサーバーとリポジトリで AGLASIS を動かすために必要なものが入っています。
+
+- [SKILL.md](SKILL.md) — エージェントが従う手順です。読み取り、仕分け、クリーニング、下書き、承認後の起票、返信までを書いています
+- [SETUP.md](SETUP.md) — 導入手順です。読み取りと返信だけの権限で Discord の bot を作ること、チャンネルと GitHub の用意、設定の書き方、最初の実走の前に行う試験読み取りまでを案内します
+- [config.template.yaml](config.template.yaml) — コメントつきの設定ファイルの雛形です。コピーして、自分のサーバー、チャンネル、リポジトリ、起票の決まりを書いてください
+- [config.sample-astarot.yaml](config.sample-astarot.yaml) — 最初の実設定（ASTAROT サーバー）で、記入済みの見本として同梱しています
+
 ### 状態
 
-2026-11-24 に設計が決まり、同日に、プロジェクトごとの設定を持つ汎用スキルへ作り直すことが決まりました。最初の適用先は ASTAROT 公式 Discord サーバーの開設待ちです。サーバーの公開は ASTAROT 0.7.0 安定版の公開に合わせる予定です。コードはまだありません。
+2026-11-24 に設計が決まり、同日に、プロジェクトごとの設定を持つ汎用スキルへ作り直すことが決まりました。スキルと設定の形式と導入手順は完成しています。最初の適用先（ASTAROT サーバー）は試験読み取りの準備中です。
 
 決まったこと:
 

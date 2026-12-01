@@ -1,0 +1,77 @@
+# AGLASIS configuration template
+#
+# Copy this file, fill in your own values, and keep the copy with your
+# project's files (not inside the shared skill folder). Every value that
+# differs between projects lives here; the procedure in SKILL.md is shared.
+#
+# IDs are Discord snowflakes. In Discord, enable Developer Mode
+# (Settings -> Advanced), then right-click a server or channel to copy its ID.
+
+# --- Discord side -----------------------------------------------------------
+
+discord:
+  # The server (guild) that owns the channels below.
+  guild_id: "0000000000000000000"
+  # The channels to read. Only these are ever read; DMs and other channels
+  # are never touched. Each channel's topic should tell posters that opinions
+  # posted there may be summarised and published as GitHub Issues.
+  channels:
+    - id: "0000000000000000000"
+      # A human-readable name, used in reports to the maintainer.
+      name: "requests"
+      # The language drafts from this channel are written in,
+      # unless draft_language below says otherwise.
+      language: "en"
+    # - id: "0000000000000000000"
+    #   name: "another-channel"
+    #   language: "en"
+
+# --- GitHub side ------------------------------------------------------------
+
+github:
+  # The repository that receives the Issues, as owner/name.
+  repo: "owner/repository"
+
+# --- Filing rules -----------------------------------------------------------
+
+filing:
+  # Filing always needs the maintainer's approval. Keep this true; turning
+  # it off is a decision to make only after watching several approved runs.
+  require_approval: true
+  # Labels put on every Issue AGLASIS files. The origin label marks where the
+  # Issue came from, so maintainers can filter them later.
+  labels:
+    - "from-discord"
+  # Optional: labels added per kind of post.
+  request_labels: []
+  problem_labels: []
+  # Optional: who is assigned to new Issues (GitHub usernames). Empty = none.
+  assignees: []
+  # Optional: the repository's issue type for new Issues, if it uses types.
+  issue_type: ""
+  # "post" writes each draft in the language of its post (the default);
+  # a language code such as "en" or "ja" writes every draft in that language.
+  draft_language: "post"
+  # How questions are handled: "skip" counts them in the run report and
+  # leaves them alone. (Requests and problems are always drafted.)
+  questions: "skip"
+
+# --- Messages AGLASIS sends in Discord --------------------------------------
+# Keep these short and plain. {issue_url} is replaced with the filed Issue's
+# link. Do not add the poster's name; the reply is attached to their post,
+# so it reaches them without naming them.
+
+messages:
+  filed_reply: "Thank you for posting this. It has been filed as an issue: {issue_url}"
+  secret_warning: "This post seems to contain a secret such as an API key. It was not carried anywhere; please remove it and post again without the secret."
+
+# --- Run behaviour ----------------------------------------------------------
+
+run:
+  # Where the state file lives (per-channel watermarks and duplicate
+  # counts). Relative paths are read from this config file's folder.
+  # Never commit a real state file to a public repository.
+  state_file: "aglasis-state.json"
+  # How often the skill runs. Informational; the actual scheduling belongs
+  # to the agent environment. "daily" is the recommended default.
+  schedule: "daily"

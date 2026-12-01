@@ -1,0 +1,37 @@
+# AGLASIS configuration — sample: ASTAROT official Discord server
+#
+# This is the first real configuration, shipped as the worked example for
+# the format in config.template.yaml. It carries feedback from the ASTAROT
+# server's request channels to the kein5/astarot repository.
+
+discord:
+  guild_id: "1574640666871599224" # ASTAROT official server
+  channels:
+    - id: "1574649524838862959"
+      name: "要望"
+      language: "ja"
+    - id: "1574651712000757830"
+      name: "requests"
+      language: "en"
+
+github:
+  repo: "kein5/astarot"
+
+filing:
+  require_approval: true
+  labels:
+    - "from-discord"
+  request_labels: []
+  problem_labels: []
+  assignees: []
+  issue_type: ""
+  draft_language: "post"
+  questions: "skip"
+
+messages:
+  filed_reply: "投稿ありがとうございます。Issue として登録しました: {issue_url}"
+  secret_warning: "この投稿には API キーなどの秘密が含まれているようです。どこにも転記していません。秘密を取り除いて、もう一度投稿してください。"
+
+run:
+  state_file: "aglasis-state.json"
+  schedule: "daily"
