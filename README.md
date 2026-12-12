@@ -1,5 +1,6 @@
 <p align="center">
-  <img src="docs/assets/logo.svg" width="112" alt="">
+  <img src="docs/assets/aglasis-icon.png" width="320" alt="AGLASIS, a pink-haired demon with twin tails holding up a large envelope"><br>
+  <em>This avatar appears on AGLASIS replies in the ASTAROT Discord server.</em>
 </p>
 
 <h1 align="center">AGLASIS</h1>
@@ -108,6 +109,8 @@ AGLASIS は、Discord の要望や困りごとを整理し、保守担当者が�
 | `run` | `state_file` にチャンネルごとの進捗と賛同数を保存します。相対パスの基準は設定ファイルのあるフォルダーです。`schedule: "daily"` は頻度の記録用で、実際の定期実行はエージェント環境で設定します。 |
 
 ### ASTAROT での適用例
+
+冒頭のイラストは、ASTAROT 公式 Discord で AGLASIS が返信するときに表示されるボットのアイコンです。
 
 [最初の実設定](config.sample-astarot.yaml) では、ASTAROT 公式 Discord の **要望**（日本語）と **requests**（英語）を [kein5/astarot](https://github.com/kein5/astarot) に接続します。下書きは投稿と同じ言語で、起票後の返信と警告はどちらも日本語です。承認後の起票には `from-discord` を付け、追加ラベル、担当者、Issue タイプは指定していません。
 
