@@ -42,7 +42,7 @@ Allow about 30 minutes for setup, mostly for Discord. Follow the [setup guide](S
 3. Copy the [commented template](config.template.yaml) into your project, outside the shared skill folder. Give the agent the config path and ask for a **trial read with no filing or replies**. If you want to include older posts, say so before the trial. The trial sets the starting point for future reads. Check the drafts for accuracy and privacy.
 4. Supervise a small first batch before scheduling the agent. You still need to approve drafts on every run.
 
-**Discord access check.** The bot needs [Message Content access](https://docs.discord.com/developers/events/gateway#message-content-intent) to read ordinary server posts, even over REST. To reply in forums, check [Send Messages in Threads](https://docs.discord.com/developers/topics/permissions#inherited-permissions-threads) on the parent channel.
+**Discord access check.** To read posts over REST, enable Message Content Intent. For forum replies, check Send Messages in Threads on the parent channel. See [SKILL.md](SKILL.md#prerequisites) for the requirements and [SETUP.md](SETUP.md#1-create-the-discord-bot) for setup instructions.
 
 ### What goes in the YAML file?
 
@@ -95,7 +95,8 @@ AGLASIS は Discord に寄せられた要望や困りごとを整理する汎用
 3. プロジェクト内で共有スキルのフォルダーの外に [コメント付きの雛形](config.template.yaml) をコピーして設定します。エージェントに設定ファイルのパスを伝え、**起票も返信もしない試験読み取り**を依頼します。下書きが元の投稿の意味を保ち、投稿者を特定できない内容になっているか確認します。次回の読み取りは試験時点から始まります。過去の投稿も対象にしたい場合は試験前にエージェントに伝えます。
 4. 最初は少数の起票と返信を見届けてから定期実行を設定します。定期実行でも毎回の承認が必要です。
 
-**Discord の権限確認**　通常のサーバー投稿の本文を読むには、REST 経由でも [Message Content](https://docs.discord.com/developers/events/gateway#message-content-intent) へのアクセスが必要です。フォーラムに返信する場合は親チャンネルの [Send Messages in Threads](https://docs.discord.com/developers/topics/permissions#inherited-permissions-threads) も確認してください。
+**Discord のアクセス確認**　REST 経由で投稿を読むには Message Content Intent が必要です。フォーラムに返信する場合は親チャンネルの Send Messages in Threads も確認します。
+要件は [SKILL.md](SKILL.md#prerequisites) に、設定手順は [SETUP.md](SETUP.md#1-create-the-discord-bot) にまとめています。
 
 ### プロジェクトごとの設定
 
