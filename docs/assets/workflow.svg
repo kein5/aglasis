@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="224" viewBox="0 0 960 224" role="img" aria-labelledby="workflow-title workflow-desc">
+  <title id="workflow-title">From Discord feedback to GitHub Issues</title>
+  <desc id="workflow-desc">The agent reads configured channels, checks for duplicates and drafts anonymous Issues, then files only what the maintainer approves and replies on Discord with the link.</desc>
+  <rect width="960" height="224" rx="10" fill="#f3f5fc"/>
+  <rect x="504" y="16" width="216" height="156" rx="10" fill="#313460"/>
+  <g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path stroke="#8089aa" d="M176 64H304m-9-8 9 8-9 8M412 64H480m-9-8 9 8-9 8M740 64H800m-9-8 9 8-9 8"/>
+    <path stroke="#514dc7" d="M104 43h32q8 0 8 8v20q0 8-8 8h-18l-14 10V79q-8 0-8-8V51q0-8 8-8Zm4 13h24m-24 10h14"/>
+    <path stroke="#313460" d="M342 40h25l12 12v36h-37Zm24 1v13h12m-27 10h19m-19 10h13"/>
+    <g stroke="#76eed4">
+      <circle cx="612" cy="64" r="23"/>
+      <path d="m601 64 8 8 15-17"/>
+    </g>
+    <circle cx="840" cy="64" r="23" stroke="#087d70"/>
+    <circle cx="840" cy="64" r="7" fill="#087d70"/>
+    <path stroke="#087d70" stroke-width="2" stroke-dasharray="5 6" d="M840 164v24q0 8-8 8H128q-8 0-8-8v-24"/>
+    <path stroke="#087d70" stroke-width="2" d="m113 171 7-8 7 8"/>
+  </g>
+  <rect x="344" y="180" width="272" height="32" fill="#f3f5fc"/>
+  <g font-family="Arial, sans-serif" text-anchor="middle" fill="#242848">
+    <g font-size="22" font-weight="700">
+      <text x="120" y="119">Read Discord</text>
+      <text x="360" y="119">Prepare drafts</text>
+      <text x="612" y="119" fill="white">Get approval</text>
+      <text x="840" y="119">File on GitHub</text>
+    </g>
+    <g font-size="17" fill="#495273">
+      <text x="120" y="146">Selected channels only</text>
+      <text x="360" y="146">Deduplicate · anonymize</text>
+      <text x="612" y="146" fill="#e0e4ff">Maintainer reviews each</text>
+      <text x="840" y="146">Approved drafts only</text>
+      <text x="480" y="202" fill="#066c60" font-weight="700">Reply with the Issue link</text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 112" role="img" aria-labelledby="logo-title logo-desc">
+  <title id="logo-title">AGLASIS</title>
+  <desc id="logo-desc">A bridge connects a Discord conversation to a GitHub Issue.</desc>
+  <path d="M24 67C24 3 104 3 104 67" stroke="#6665df" stroke-width="10" fill="none"/>
+  <path d="M46 25v29m36-29v29M64 17v37" stroke="#6665df" stroke-width="5"/>
+  <path d="M16 55h96" stroke="#6665df" stroke-width="10" stroke-linecap="round"/>
+  <path fill="#514dc7" d="M4 63a16 16 0 0 1 16-16h22a16 16 0 0 1 16 16v14a16 16 0 0 1-16 16H29l-17 12V91a16 16 0 0 1-8-14Z"/>
+  <path d="M18 66h26M18 76h16" stroke="white" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="97" cy="72" r="27" fill="#087d70"/>
+  <circle cx="97" cy="72" r="16" fill="none" stroke="white" stroke-width="4"/>
+  <circle cx="97" cy="72" r="5" fill="white"/>
+</svg>
