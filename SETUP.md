@@ -1,6 +1,6 @@
 # Setting up AGLASIS
 
-This guide takes a maintainer from nothing to a first supervised run. It assumes you maintain a Discord server and a GitHub repository, and that you run an agent that can use skills (the SKILL.md in this folder is the procedure the agent follows).
+This guide walks maintainers through setup and the first supervised run. It assumes you maintain a Discord server and a GitHub repository and use an agent that supports skills. [SKILL.md](SKILL.md#prerequisites) defines the agent's requirements and procedure.
 
 You need about half an hour, most of it in the Discord developer portal. Steps 1 and 2 are yours alone — they involve creating a bot and holding its token. Everything after that, an agent can help with.
 
@@ -8,14 +8,15 @@ You need about half an hour, most of it in the Discord developer portal. Steps 1
 
 1. Open the [Discord Developer Portal](https://discord.com/developers/applications) and create a new application. Its name and icon are what server members will see on AGLASIS's replies, so pick something that reads as the project's feedback carrier.
 2. In the **Bot** section, add a bot and copy its **token**. Store the token in your agent environment's secure credential storage. Never put it in the config file, in a repository, or in chat.
-3. Under **Privileged Gateway Intents**, you do not need any privileged intent: AGLASIS reads message history through the REST API, it does not run a gateway connection. Leave them off.
+3. Under **Bot → Privileged Gateway Intents**, enable **Message Content Intent** so AGLASIS can read other users' posts over REST. Leave the other privileged intents off.
 4. In **OAuth2 → URL Generator**, choose the `bot` scope and these permissions only:
    - View Channel
    - Read Message History
    - Send Messages
+   - Send Messages in Threads
 5. Open the generated URL and invite the bot to your server.
 
-After the invite, check the bot's role in your server: it should be able to see the channels you plan to read, and no moderation or administration permission should be attached to it. If your request channels are private, grant the bot's role view access to exactly those channels.
+After inviting the bot, check its effective permissions in each configured channel. For forum replies, check **Send Messages in Threads** on the parent forum channel. Restrict access to the selected channels and leave all moderation and administrator permissions off.
 
 ## 2. Prepare the channels
 
@@ -47,6 +48,7 @@ Approve a small first batch yourself and watch the filed Issues and the replies 
 
 ## If something goes wrong
 
-- **The bot cannot see a channel**: its role lacks view access to that channel. AGLASIS reports the channel as unread and skips it; fix the role and the next run picks it up.
-- **Replies fail but Issues file**: the bot is missing Send Messages in that channel. The run report says which replies failed; send them by hand or fix the permission and ask the agent to send only the missing replies (it must not re-file the Issues).
+- **The bot cannot read a channel.** Check View Channel and Read Message History, including channel overrides. AGLASIS skips unreadable channels and reports them so you can fix access before the next run.
+- **Posts appear empty.** If other users' posts are missing text, embeds or attachments, check Message Content Intent in step 3 of [Create the Discord bot](#1-create-the-discord-bot).
+- **Issues are filed but replies fail.** Check Send Messages for a text channel or Send Messages in Threads on the parent forum channel. Use the run report to identify missing replies. Send them manually or fix the permission and ask the agent to retry only those replies without filing the Issues again.
 - **A secret was posted**: AGLASIS never carries it into an Issue; it warns the poster instead. If the secret is real, tell the poster to revoke it — removing the post does not un-leak a key.

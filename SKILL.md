@@ -5,15 +5,18 @@ description: Carry feedback from designated Discord channels to GitHub Issues. R
 
 # AGLASIS
 
+This file is the single source of truth for the agent's requirements and procedure. Maintainers can follow [SETUP.md](SETUP.md) to prepare for the first run.
+
 AGLASIS carries opinions posted in a Discord server to the place where they can be acted on: GitHub Issues. It is an agent procedure, not a resident bot. The agent runs it on a schedule (once a day by default), reads only the channels the config names, and never files an Issue without the maintainer's approval.
 
 Everything that differs between projects lives in one config file: the server and channels to read, the target repository, and the filing rules. This skill is the reusable procedure. The config format, a commented template and a worked sample ship next to this file (`config.template.yaml`, `config.sample-astarot.yaml`).
 
 ## Prerequisites
 
-Before the first run, all of this is in place (SETUP.md walks through each step):
+Before the first run, check the following prerequisites.
 
-- **A Discord bot in the server.** A Discord application whose bot has been invited to the target server. Its role needs only three permissions — View Channel, Read Message History, Send Messages — and it must actually be able to view every channel the config names: a channel-level permission override can hide a channel from the bot even when the role itself looks right, so check each named channel. No privileged gateway intents are needed; all reading goes through the REST API, never a gateway connection.
+- **Message Content Intent.** In the Discord Developer Portal, enable [Message Content Intent](https://docs.discord.com/developers/events/gateway#message-content-intent) under **Bot → Privileged Gateway Intents**. This setting affects both Gateway events and REST responses. Without it, Discord returns empty `content`, `embeds` and `attachments` fields for ordinary posts by other users. Exceptions include the bot's own messages, DMs with the bot and messages that mention the bot (including replies with a mention).
+- **Discord bot permissions.** Invite the bot to the target server. Check its effective permissions in each configured channel because channel overrides can restrict its role. Reading requires **View Channel** and **Read Message History**. Replies and warnings require **Send Messages** in text channels or [Send Messages in Threads](https://docs.discord.com/developers/topics/permissions#inherited-permissions-threads) on the parent forum channel.
 - **Channels prepared.** Each named channel's topic tells posters that opinions posted there may be summarised and published as GitHub Issues without their name. The channel may be a text channel or a forum channel; both are read (see step 2).
 - **GitHub access.** Credentials that can search and create Issues in the target repository, and the config's origin label already created in that repository.
 - **An agent environment** that can call the Discord and GitHub APIs, keeps the bot token and the GitHub credential in secure storage (never in the config, the state file or a repository), holds the config and state files between runs, and can run this skill on a schedule.
@@ -28,7 +31,7 @@ These rules are part of the procedure. Do not skip or soften them.
 - **Approval before filing.** Drafts are presented to the maintainer as one batch. Only the drafts the maintainer approves are filed. Silence is not approval.
 - **Read only the named channels.** Never read DMs or channels the config does not name. Each named channel's description should tell posters that opinions posted there may be summarised and published as GitHub Issues; if a channel lacks that notice, warn the maintainer before the first real run.
 - **Small batches, real limits.** Respect Discord and GitHub rate limits. If a run finds an unusually large backlog, process it in order and report the volume rather than filing a flood.
-- **Bot permissions stay minimal.** The Discord bot needs only: view the named channels, read message history in them, and send messages (for the reply and the warning). No moderation, no member lists.
+- **Keep bot access minimal.** Limit the bot to the four permissions in [Prerequisites](#prerequisites) and enable only Message Content Intent among the privileged intents. Do not grant moderation or administrator permissions or access to the member list.
 
 ## Inputs
 
@@ -99,7 +102,7 @@ Present the whole batch to the maintainer at once: for each draft, its title, it
 
 ### 7. File and reply
 
-For each approved draft, create the Issue in the target repository with the config's labels, assignees and type. Then reply to the original post in Discord with the config's filed-reply message (a default is in the template), including the Issue link. One reply per original post; if several posts were grouped into one Issue, reply to the first post of the group. In a forum channel, the reply is a message inside the post's thread.
+For each approved draft, create the Issue in the target repository with the config's labels, assignees and type. Then reply to the original post in Discord with the config's filed-reply message (a default is in the template), including the Issue link. One reply per original post; if several posts were grouped into one Issue, reply to the first post of the group. For a forum post, reply inside the original thread. This requires Send Messages in Threads on the parent forum channel.
 
 If filing or replying fails partway, record exactly which step failed for which topic, and report it. Never re-file an Issue whose creation may have succeeded — check the repository first.
 
