@@ -58,7 +58,9 @@ Allow about 30 minutes, mostly for Discord. The [setup guide](SETUP.md) walks yo
 
 ### ASTAROT example
 
-The portrait above is the bot avatar on AGLASIS replies in the official ASTAROT Discord server. The [first project config](config.sample-astarot.yaml) routes feedback to [kein5/astarot](https://github.com/kein5/astarot).
+<p align="center"><img src="docs/assets/aglasis-icon.png" width="96" alt="A pink-haired demon holding up an envelope"><br><em>AGLASIS uses this avatar when it replies on the official ASTAROT Discord server.</em></p>
+
+The [first project config](config.sample-astarot.yaml) routes feedback to [kein5/astarot](https://github.com/kein5/astarot).
 
 | Discord channel | Draft language | Issue label |
 | --- | --- | --- |
@@ -137,7 +139,9 @@ AGLASISはDiscordの会話に埋もれがちな要望や困りごとを整理す
 
 ### ASTAROT での適用例
 
-冒頭のイラストはASTAROT公式Discordで返信するときのボットのアイコンです。[最初の設定例](config.sample-astarot.yaml)では次の2チャンネルの投稿を[kein5/astarot](https://github.com/kein5/astarot)に起票します。
+<p align="center"><img src="docs/assets/aglasis-icon.png" width="96" alt="封筒を掲げるピンク髪の悪魔"><br><em>ASTAROT公式DiscordサーバーでAGLASISが返信するときのアイコンです。</em></p>
+
+[最初の設定例](config.sample-astarot.yaml)では次の2チャンネルの投稿を[kein5/astarot](https://github.com/kein5/astarot)に起票します。
 
 | チャンネル | 下書きの言語 | Issueのラベル |
 | --- | --- | --- |
