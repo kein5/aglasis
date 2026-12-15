@@ -1,12 +1,10 @@
-<p align="center"><a href="#english">English</a>　·　<a href="#日本語">日本語</a></p>
+<h1 align="center"><a name="aglasis"></a><picture><source media="(prefers-color-scheme: dark)" srcset="docs/brand/logo-horizontal-dark.png"><img src="docs/brand/logo-horizontal-light.png" width="600" alt="AGLASIS"></picture></h1>
 
-<p align="center"><img src="docs/assets/aglasis-icon.png" width="224" alt="AGLASIS, a pink-haired demon with twin tails holding up an envelope"></p>
+<p align="center"><strong>Turn Discord feedback into GitHub Issues you approve.</strong></p>
 
-<h1 align="center"><img src="docs/assets/logo.svg" width="40" alt=""> AGLASIS</h1>
+<p align="center"><strong><a href="SETUP.md">Setup guide</a></strong> · <a href="SKILL.md">Agent instructions</a> · <a href="config.sample-astarot.yaml">ASTAROT example</a> · <a href="#english">English</a> · <a href="#日本語">日本語</a></p>
 
-<p align="center"><strong>Turn Discord feedback into GitHub Issues you approve.</strong><br>Discordに届いた要望や困りごとのうち、保守担当者が承認したものだけをGitHubに起票します。</p>
-
-<p align="center"><a href="SETUP.md"><strong>Setup guide</strong></a>　·　<a href="SKILL.md">Agent instructions</a>　·　<a href="config.template.yaml">YAML template</a>　·　<a href="config.sample-astarot.yaml">ASTAROT example</a>　·　<a href="LICENSE">MIT license</a></p>
+<p align="center"><a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-087d70.svg" alt="MIT license"></a> <a href="config.template.yaml"><img src="https://img.shields.io/badge/config-YAML-514dc7.svg" alt="YAML template"></a></p>
 
 ![The agent reads selected Discord channels, prepares anonymous drafts, gets maintainer approval, files approved Issues and replies with links.](docs/assets/workflow.svg)
 
